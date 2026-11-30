@@ -18,15 +18,15 @@ export {
     EmployeeAbsenceUpdate
 } from './employee-absence'
 export {
-    ServiceTaker,
-    ServiceTakerRecord,
-    ServiceTakerUpdate
-} from './service-taker'
+    Customer,
+    CustomerRecord,
+    CustomerUpdate
+} from './customer'
 export {
-    PersonAllocation,
-    PersonAllocationRecord,
-    PersonAllocationUpdate
-} from './person-allocation'
+    CustomerAllocation,
+    CustomerAllocationRecord,
+    CustomerAllocationUpdate
+} from './customer-allocation'
 export {
     AccreditedClinic,
     AdmissionAppointment,

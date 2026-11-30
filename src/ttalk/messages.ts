@@ -61,15 +61,15 @@ import {
     EmployeeAbsenceUpdate
 } from './internal/employee-absence'
 import {
-    ServiceTaker,
-    ServiceTakerRecord,
-    ServiceTakerUpdate
-} from './internal/service-taker'
+    Customer,
+    CustomerRecord,
+    CustomerUpdate
+} from './internal/customer'
 import {
-    PersonAllocation,
-    PersonAllocationRecord,
-    PersonAllocationUpdate
-} from './internal/person-allocation'
+    CustomerAllocation,
+    CustomerAllocationRecord,
+    CustomerAllocationUpdate
+} from './internal/customer-allocation'
 import {
     AccreditedClinic,
     AdmissionAppointment,
@@ -170,8 +170,8 @@ export const BusinessMessage = t.union([
     userMessage('employeeipe',              t.array(EmployeeIpeInfo)),
     userMessage('employeerisk',             t.array(EmployeeRiskInfo)),
     userMessage('absence',                  t.array(EmployeeAbsence)),
-    userMessage('servicetaker',             t.array(ServiceTaker)),
-    userMessage('personallocation',         t.array(PersonAllocation)),
+    userMessage('customer',                 t.array(Customer)),
+    userMessage('customerallocation',       t.array(CustomerAllocation)),
     userMessage('personaso',                t.array(PersonAso)),
     userMessage('expectedexamsimulation',   t.array(ExpectedExamSimulation)),
     userMessage('exposuresimulation',       t.array(VacancyExposure)),
@@ -459,21 +459,21 @@ export type AbsenceRecordMessage = t.TypeOf<typeof AbsenceRecordMessage>
 export const AbsencePageMessage = userMessage('absencepage', EmployeeAbsencePage)
 export type AbsencePageMessage = t.TypeOf<typeof AbsencePageMessage>
 
-/** Partial update of service takers (PUT). Not a BusinessMessage: cannot be deleted/requested. */
-export const ServiceTakerUpdateMessage = userMessage('servicetakerupdate', t.array(ServiceTakerUpdate))
-export type ServiceTakerUpdateMessage = t.TypeOf<typeof ServiceTakerUpdateMessage>
+/** Partial update of customers (PUT). Not a BusinessMessage: cannot be deleted/requested. */
+export const CustomerUpdateMessage = userMessage('customerupdate', t.array(CustomerUpdate))
+export type CustomerUpdateMessage = t.TypeOf<typeof CustomerUpdateMessage>
 
-/** Backend answer to a service taker POST, PUT or GET. */
-export const ServiceTakerRecordMessage = userMessage('servicetakerrecord', t.array(ServiceTakerRecord))
-export type ServiceTakerRecordMessage = t.TypeOf<typeof ServiceTakerRecordMessage>
+/** Backend answer to a customer POST, PUT or GET. */
+export const CustomerRecordMessage = userMessage('customerrecord', t.array(CustomerRecord))
+export type CustomerRecordMessage = t.TypeOf<typeof CustomerRecordMessage>
 
-/** Partial update of person allocations (PUT). Not a BusinessMessage: cannot be deleted/requested. */
-export const PersonAllocationUpdateMessage = userMessage('personallocationupdate', t.array(PersonAllocationUpdate))
-export type PersonAllocationUpdateMessage = t.TypeOf<typeof PersonAllocationUpdateMessage>
+/** Partial update of customer allocations (PUT). Not a BusinessMessage: cannot be deleted/requested. */
+export const CustomerAllocationUpdateMessage = userMessage('customerallocationupdate', t.array(CustomerAllocationUpdate))
+export type CustomerAllocationUpdateMessage = t.TypeOf<typeof CustomerAllocationUpdateMessage>
 
-/** Backend answer to a person allocation POST, PUT or GET. */
-export const PersonAllocationRecordMessage = userMessage('personallocationrecord', t.array(PersonAllocationRecord))
-export type PersonAllocationRecordMessage = t.TypeOf<typeof PersonAllocationRecordMessage>
+/** Backend answer to a customer allocation POST, PUT or GET. */
+export const CustomerAllocationRecordMessage = userMessage('customerallocationrecord', t.array(CustomerAllocationRecord))
+export type CustomerAllocationRecordMessage = t.TypeOf<typeof CustomerAllocationRecordMessage>
 
 /** Admission appointment commands. Not BusinessMessages: cannot be requested. */
 export const AdmissionAppointmentMessage = userMessage('admissionappointment', t.array(AdmissionAppointmentInput))
@@ -509,10 +509,10 @@ export const Message = t.union([
     AbsenceUpdateMessage,
     AbsenceRecordMessage,
     AbsencePageMessage,
-    ServiceTakerUpdateMessage,
-    ServiceTakerRecordMessage,
-    PersonAllocationUpdateMessage,
-    PersonAllocationRecordMessage,
+    CustomerUpdateMessage,
+    CustomerRecordMessage,
+    CustomerAllocationUpdateMessage,
+    CustomerAllocationRecordMessage,
     AdmissionAppointmentMessage,
     AdmissionAppointmentUpdateMessage,
     AdmissionAppointmentRemoveMessage,
