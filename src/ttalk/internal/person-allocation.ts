@@ -35,8 +35,8 @@ export const PersonAllocation = t.intersection([
         id: t.string,
         /** Employee id (TTalk Employee.id). Immutable. */
         employeeId: t.string,
-        /** Service taker id in the ERP, same branch. Immutable. */
-        serviceTakerId: t.string,
+        /** Customer is the service taker: the name TOTVS uses. Immutable. */
+        customerId: t.string,
         ...mutableFields
     }),
     t.partial(endDate)
