@@ -19,11 +19,13 @@ export {
 } from './employee-absence'
 export {
     Customer,
+    CustomerPage,
     CustomerRecord,
     CustomerUpdate
 } from './customer'
 export {
     CustomerAllocation,
+    CustomerAllocationPage,
     CustomerAllocationRecord,
     CustomerAllocationUpdate
 } from './customer-allocation'
