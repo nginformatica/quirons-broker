@@ -62,11 +62,13 @@ import {
 } from './internal/employee-absence'
 import {
     Customer,
+    CustomerPage,
     CustomerRecord,
     CustomerUpdate
 } from './internal/customer'
 import {
     CustomerAllocation,
+    CustomerAllocationPage,
     CustomerAllocationRecord,
     CustomerAllocationUpdate
 } from './internal/customer-allocation'
@@ -463,17 +465,21 @@ export type AbsencePageMessage = t.TypeOf<typeof AbsencePageMessage>
 export const CustomerUpdateMessage = userMessage('customerupdate', t.array(CustomerUpdate))
 export type CustomerUpdateMessage = t.TypeOf<typeof CustomerUpdateMessage>
 
-/** Backend answer to a customer POST, PUT or GET. */
+/** Backend answer to a customer POST, PUT or GET: a single stored record or a page. */
 export const CustomerRecordMessage = userMessage('customerrecord', t.array(CustomerRecord))
 export type CustomerRecordMessage = t.TypeOf<typeof CustomerRecordMessage>
+export const CustomerPageMessage = userMessage('customerpage', CustomerPage)
+export type CustomerPageMessage = t.TypeOf<typeof CustomerPageMessage>
 
 /** Partial update of customer allocations (PUT). Not a BusinessMessage: cannot be deleted/requested. */
 export const CustomerAllocationUpdateMessage = userMessage('customerallocationupdate', t.array(CustomerAllocationUpdate))
 export type CustomerAllocationUpdateMessage = t.TypeOf<typeof CustomerAllocationUpdateMessage>
 
-/** Backend answer to a customer allocation POST, PUT or GET. */
+/** Backend answer to a customer allocation POST, PUT or GET: a single stored record or a page. */
 export const CustomerAllocationRecordMessage = userMessage('customerallocationrecord', t.array(CustomerAllocationRecord))
 export type CustomerAllocationRecordMessage = t.TypeOf<typeof CustomerAllocationRecordMessage>
+export const CustomerAllocationPageMessage = userMessage('customerallocationpage', CustomerAllocationPage)
+export type CustomerAllocationPageMessage = t.TypeOf<typeof CustomerAllocationPageMessage>
 
 /** Admission appointment commands. Not BusinessMessages: cannot be requested. */
 export const AdmissionAppointmentMessage = userMessage('admissionappointment', t.array(AdmissionAppointmentInput))
@@ -511,8 +517,10 @@ export const Message = t.union([
     AbsencePageMessage,
     CustomerUpdateMessage,
     CustomerRecordMessage,
+    CustomerPageMessage,
     CustomerAllocationUpdateMessage,
     CustomerAllocationRecordMessage,
+    CustomerAllocationPageMessage,
     AdmissionAppointmentMessage,
     AdmissionAppointmentUpdateMessage,
     AdmissionAppointmentRemoveMessage,
