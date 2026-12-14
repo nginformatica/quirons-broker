@@ -9,16 +9,20 @@ const identityFields = {
     documentNumber: t.string
 }
 
-const mutableFields = {
+const nameFields = {
     name: t.string,
-    socialName: t.string,
-    street: t.string,
-    number: t.string,
-    neighborhood: t.string,
-    city: t.string,
-    state: t.string,
-    zipCode: t.string,
-    country: t.string
+    socialName: t.string
+}
+
+/** Optional: the ERP does not require an address and eSocial does not ask for it. */
+const addressFields = {
+    street: nullable(t.string),
+    number: nullable(t.string),
+    neighborhood: nullable(t.string),
+    city: nullable(t.string),
+    state: nullable(t.string),
+    zipCode: nullable(t.string),
+    country: nullable(t.string)
 }
 
 const optionalFields = {
@@ -36,9 +40,12 @@ const optionalFields = {
 export const Customer = t.intersection([
     t.type({
         ...identityFields,
-        ...mutableFields
+        ...nameFields
     }),
-    t.partial(optionalFields)
+    t.partial({
+        ...addressFields,
+        ...optionalFields
+    })
 ])
 export type Customer = t.TypeOf<typeof Customer>
 
@@ -50,7 +57,8 @@ export const CustomerUpdate = t.intersection([
         id: t.string
     }),
     t.partial({
-        ...mutableFields,
+        ...nameFields,
+        ...addressFields,
         ...optionalFields
     })
 ])
@@ -62,7 +70,8 @@ export type CustomerUpdate = t.TypeOf<typeof CustomerUpdate>
 export const CustomerRecord = t.intersection([
     t.type({
         ...identityFields,
-        ...mutableFields,
+        ...nameFields,
+        ...addressFields,
         complement: nullable(t.string),
         costCenter: nullable(t.string),
         createdAt: datetime,
