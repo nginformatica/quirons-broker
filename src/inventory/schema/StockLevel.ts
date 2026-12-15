@@ -85,6 +85,20 @@ const ListOfLotStock = t.intersection([
     })
 ])
 
+const ListOfAddressStock = t.intersection([
+    t.type({
+        WarehouseInternalId: t.string,
+        Address: t.string,
+        CurrentStockAmount: t.union([t.string, t.number]),
+        BookedStockAmount: t.union([t.string, t.number]),
+    }),
+    t.partial({
+        LotNumber: nullable(t.string),
+        SubLotCode: nullable(t.string),
+        AvailableStockAmount: nullable(t.union([t.string, t.number])),
+    })
+])
+
 const ReturnItem = t.intersection([
     t.type({
         CompanyId: t.string,
@@ -98,6 +112,10 @@ const ReturnItem = t.intersection([
         ListOfLotStock: nullable(t.union([
             t.type({}),
             t.array(ListOfLotStock)
+        ])),
+        ListOfAddressStock: nullable(t.union([
+            t.type({}),
+            t.array(ListOfAddressStock)
         ]))
     })
 ])
@@ -197,7 +215,10 @@ const StockLevelInquiryContent = t.intersection([
         ItemInternalId: t.string
     }),
     t.partial({
-        WarehouseInternalId: nullable(t.string)
+        WarehouseInternalId: nullable(t.string),
+        Address: nullable(t.string),
+        LotNumber: nullable(t.string),
+        SubLotCode: nullable(t.string)
     })
 ])
 

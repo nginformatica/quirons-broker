@@ -87,7 +87,10 @@ const RequestItem = t.intersection([
         Code: t.string,
         CostCenterInternalId: t.string,
         CostCenterCode: t.string,
-        Observation: nullable(t.string)
+        Observation: nullable(t.string),
+        Address: nullable(t.string),
+        LotNumber: nullable(t.string),
+        SubLotCode: nullable(t.string)
     })
 ])
 
