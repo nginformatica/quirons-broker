@@ -82,6 +82,9 @@ const StockTurnoverItem = t.intersection([
         UnitPrice: nullable(t.number),
         TotalPrice: nullable(t.number),
         LotOrSerialNumber: nullable(t.string),
+        Address: nullable(t.string),
+        LotNumber: nullable(t.string),
+        SubLotCode: nullable(t.string),
     })
 ])
 
