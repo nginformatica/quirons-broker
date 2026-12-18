@@ -76,10 +76,10 @@ const ListOfLotStock = t.intersection([
         WarehouseInternalId: t.string,
         LotNumber: t.string,
         CurrentStockAmount: t.union([t.string, t.number]),
-        AvailableStockAmount: t.union([t.string, t.number]),
         BookedStockAmount: t.union([t.string, t.number]),
     }),
     t.partial({
+        AvailableStockAmount: nullable(t.union([t.string, t.number])),
         SubLotCode: nullable(t.string),
         LotExpirationDate: nullable(t.union([datetime, date])),
     })
